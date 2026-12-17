@@ -74,7 +74,7 @@ function bestCard(x,i,type){
     ? `${rush.toFixed(1)}<small> projected rush yds</small>`
     : isRec
       ? `${rec.toFixed(1)}<small> projected rec yds</small>`
-      : `${td.toFixed(1)}%<small> TD probability</small>`;
+      : `${td.toFixed(1)}%<small> TD probability${window.LineCheck?" • fair "+window.LineCheck.americanFromProb(td/100):""}</small>`;
 
   const edge=isRush
     ? Number(x.rush_edge_score||0)
@@ -252,6 +252,32 @@ function setup(){
   });
 
   renderMetrics();
+  setupLineChecker();
+}
+
+function setupLineChecker(){
+  const input=$("lcPlayer"), list=$("lcPlayers"), box=$("lcBox");
+  if(!input||!list||!box||!window.LineCheck) return;
+  const pool=selectablePlayers().length?selectablePlayers():payload.players;
+  const label=x=>`${x.player} (${x.position}, ${x.team})`;
+  const byLabel=new Map(pool.map(x=>[label(x),x]));
+  list.innerHTML=[...byLabel.keys()].sort().map(k=>`<option value="${escapeHTML(k)}"></option>`).join("");
+  input.addEventListener("input",()=>{
+    const x=byLabel.get(input.value);
+    if(!x) return;
+    window.LineCheck.mount(box,x,{title:`${escapeHTML(x.player)} vs ${escapeHTML(x.opponent)}`});
+  });
+}
+
+function renderProof(){
+  const p=performance, el=$("proofStrip");
+  if(!el||!p.graded_predictions) return;
+  const range=p.rushing_range_hit_rate!=null&&p.receiving_range_hit_rate!=null
+    ? `${Math.round((Number(p.rushing_range_hit_rate)*Number(p.rushing_graded||1)+Number(p.receiving_range_hit_rate)*Number(p.receiving_graded||1))/(Number(p.rushing_graded||1)+Number(p.receiving_graded||1)))}% landed in our 80% range`
+    : null;
+  const td=p.td_brier!=null&&p.td_baseline_brier!=null&&p.td_brier<p.td_baseline_brier?"TD odds beat a simple baseline":null;
+  el.innerHTML=[`<b>${Number(p.graded_predictions).toLocaleString()}</b> projections graded in public`,range,td].filter(Boolean).map(t=>`<span>${t}</span>`).join("")+`<em>See every result →</em>`;
+  el.hidden=false;
 }
 
 function renderBest(){
@@ -381,6 +407,7 @@ function renderResults(){
     <div class="result-stat td-result"><span>TD Brier</span><strong>${p.td_brier ?? "—"}</strong><small>${escapeHTML(tdCompare)}</small></div>
   `;
   setHTML("resultsSummary",summary);
+  renderProof();
   renderCalibration();
 
   if(!weeks.length){

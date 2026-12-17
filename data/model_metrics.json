@@ -2,78 +2,78 @@
   "rushing": {
     "model": "hist_gradient_boosting",
     "role_filtered": true,
-    "training_samples": 12683,
+    "training_samples": 13324,
     "walk_forward": [
       {
         "season": 2024,
         "samples": 1836,
-        "mae": 19.47,
-        "rmse": 27.77
+        "mae": 19.456,
+        "rmse": 27.639
       },
       {
         "season": 2025,
         "samples": 1761,
-        "mae": 19.194,
-        "rmse": 28.365
+        "mae": 19.233,
+        "rmse": 28.376
       },
       {
         "season": 2026,
-        "samples": 656,
-        "mae": 18.611,
-        "rmse": 26.971
+        "samples": 1297,
+        "mae": 19.062,
+        "rmse": 27.648
       }
     ],
-    "cv_mae": 19.092,
-    "train_mae": 17.686,
+    "cv_mae": 19.25,
+    "train_mae": 18.062,
     "benchmark": {
-      "samples": 4253,
-      "model_mae": 19.223,
+      "samples": 4894,
+      "model_mae": 19.271,
       "baselines": {
-        "last_3": 21.153,
-        "last_5": 20.597,
-        "season_average": 21.144,
-        "workload": 20.894
+        "last_3": 21.247,
+        "last_5": 20.666,
+        "season_average": 21.021,
+        "workload": 20.967
       },
       "best_baseline": "last_5",
-      "best_baseline_mae": 20.597,
-      "model_improvement_yards": 1.374,
-      "model_improvement_pct": 6.67,
+      "best_baseline_mae": 20.666,
+      "model_improvement_yards": 1.395,
+      "model_improvement_pct": 6.75,
       "beats_best_baseline": true,
       "error_breakdown": {
         "by_position": {
           "QB": {
-            "samples": 1212,
-            "mae": 13.102
+            "samples": 1394,
+            "mae": 13.025
           },
           "RB": {
-            "samples": 2972,
-            "mae": 21.935
+            "samples": 3424,
+            "mae": 22.001
           },
           "WR": {
-            "samples": 44,
-            "mae": 6.747
+            "samples": 50,
+            "mae": 8.409
           }
         },
         "by_workload": {
           "low": {
-            "samples": 1410,
-            "mae": 11.96,
-            "avg_workload": 2.79
+            "samples": 1629,
+            "mae": 12.017,
+            "avg_workload": 2.8
           },
           "medium": {
-            "samples": 1229,
-            "mae": 17.021,
+            "samples": 1402,
+            "mae": 16.963,
             "avg_workload": 5.86
           },
           "high": {
-            "samples": 882,
-            "mae": 25.161,
+            "samples": 1012,
+            "mae": 25.356,
             "avg_workload": 11.06
           },
           "elite": {
-            "samples": 732,
-            "mae": 29.756,
-            "avg_workload": 17.67
+            "samples": 851,
+            "mae": 29.724,
+            "avg_workload": 17.76
           }
         }
       }
@@ -87,10 +87,10 @@
       ],
       "final_holdout": {
         "season": 2026,
-        "samples": 656,
-        "mae": 18.768
+        "samples": 1297,
+        "mae": 19.109
       },
-      "default_holdout_mae": 18.611,
+      "default_holdout_mae": 19.062,
       "selected_candidate": 6,
       "selected_params": {
         "learning_rate": 0.05,
@@ -106,10 +106,10 @@
         "min_samples_leaf": 25,
         "l2_regularization": 4.0
       },
-      "default_selection_mae": 18.896,
-      "best_selection_mae": 18.815,
-      "selection_gain_yards": 0.081,
-      "holdout_gain_yards": -0.157,
+      "default_selection_mae": 18.903,
+      "best_selection_mae": 18.84,
+      "selection_gain_yards": 0.063,
+      "holdout_gain_yards": -0.047,
       "deployed_tuned_params": false,
       "decision": "default parameters retained",
       "candidates": [
@@ -122,22 +122,22 @@
             "min_samples_leaf": 20,
             "l2_regularization": 2.0
           },
-          "selection_mae": 18.896,
+          "selection_mae": 18.903,
           "folds": [
             {
               "season": 2023,
               "samples": 1829,
-              "mae": 18.022
+              "mae": 18.019
             },
             {
               "season": 2024,
               "samples": 1836,
-              "mae": 19.47
+              "mae": 19.456
             },
             {
               "season": 2025,
               "samples": 1761,
-              "mae": 19.194
+              "mae": 19.233
             }
           ]
         },
@@ -150,22 +150,22 @@
             "min_samples_leaf": 20,
             "l2_regularization": 2.0
           },
-          "selection_mae": 18.839,
+          "selection_mae": 18.87,
           "folds": [
             {
               "season": 2023,
               "samples": 1829,
-              "mae": 17.956
+              "mae": 18.0
             },
             {
               "season": 2024,
               "samples": 1836,
-              "mae": 19.387
+              "mae": 19.42
             },
             {
               "season": 2025,
               "samples": 1761,
-              "mae": 19.175
+              "mae": 19.19
             }
           ]
         },
@@ -178,363 +178,21 @@
             "min_samples_leaf": 20,
             "l2_regularization": 3.0
           },
-          "selection_mae": 18.846,
+          "selection_mae": 18.847,
           "folds": [
             {
               "season": 2023,
               "samples": 1829,
-              "mae": 17.971
+              "mae": 18.016
             },
             {
               "season": 2024,
               "samples": 1836,
-              "mae": 19.456
+              "mae": 19.391
             },
             {
               "season": 2025,
               "samples": 1761,
-              "mae": 19.111
-            }
-          ]
-        },
-        {
-          "candidate": 3,
-          "params": {
-            "learning_rate": 0.04,
-            "max_iter": 450,
-            "max_leaf_nodes": 24,
-            "min_samples_leaf": 30,
-            "l2_regularization": 4.0
-          },
-          "selection_mae": 18.917,
-          "folds": [
-            {
-              "season": 2023,
-              "samples": 1829,
-              "mae": 18.104
-            },
-            {
-              "season": 2024,
-              "samples": 1836,
-              "mae": 19.394
-            },
-            {
-              "season": 2025,
-              "samples": 1761,
-              "mae": 19.253
-            }
-          ]
-        },
-        {
-          "candidate": 4,
-          "params": {
-            "learning_rate": 0.06,
-            "max_iter": 300,
-            "max_leaf_nodes": 16,
-            "min_samples_leaf": 30,
-            "l2_regularization": 3.0
-          },
-          "selection_mae": 18.853,
-          "folds": [
-            {
-              "season": 2023,
-              "samples": 1829,
-              "mae": 17.996
-            },
-            {
-              "season": 2024,
-              "samples": 1836,
-              "mae": 19.388
-            },
-            {
-              "season": 2025,
-              "samples": 1761,
-              "mae": 19.175
-            }
-          ]
-        },
-        {
-          "candidate": 5,
-          "params": {
-            "learning_rate": 0.03,
-            "max_iter": 550,
-            "max_leaf_nodes": 32,
-            "min_samples_leaf": 30,
-            "l2_regularization": 5.0
-          },
-          "selection_mae": 18.921,
-          "folds": [
-            {
-              "season": 2023,
-              "samples": 1829,
-              "mae": 18.075
-            },
-            {
-              "season": 2024,
-              "samples": 1836,
-              "mae": 19.456
-            },
-            {
-              "season": 2025,
-              "samples": 1761,
-              "mae": 19.231
-            }
-          ]
-        },
-        {
-          "candidate": 6,
-          "params": {
-            "learning_rate": 0.05,
-            "max_iter": 400,
-            "max_leaf_nodes": 12,
-            "min_samples_leaf": 25,
-            "l2_regularization": 4.0
-          },
-          "selection_mae": 18.815,
-          "folds": [
-            {
-              "season": 2023,
-              "samples": 1829,
-              "mae": 17.934
-            },
-            {
-              "season": 2024,
-              "samples": 1836,
-              "mae": 19.4
-            },
-            {
-              "season": 2025,
-              "samples": 1761,
-              "mae": 19.112
-            }
-          ]
-        },
-        {
-          "candidate": 7,
-          "params": {
-            "learning_rate": 0.035,
-            "max_iter": 500,
-            "max_leaf_nodes": 24,
-            "min_samples_leaf": 40,
-            "l2_regularization": 6.0
-          },
-          "selection_mae": 18.89,
-          "folds": [
-            {
-              "season": 2023,
-              "samples": 1829,
-              "mae": 18.011
-            },
-            {
-              "season": 2024,
-              "samples": 1836,
-              "mae": 19.438
-            },
-            {
-              "season": 2025,
-              "samples": 1761,
-              "mae": 19.221
-            }
-          ]
-        }
-      ]
-    },
-    "overfit_ratio": 1.08,
-    "overfit_flag": false
-  },
-  "receiving": {
-    "model": "hist_gradient_boosting",
-    "role_filtered": true,
-    "training_samples": 27175,
-    "walk_forward": [
-      {
-        "season": 2024,
-        "samples": 3761,
-        "mae": 19.661,
-        "rmse": 27.824
-      },
-      {
-        "season": 2025,
-        "samples": 3727,
-        "mae": 19.137,
-        "rmse": 27.076
-      },
-      {
-        "season": 2026,
-        "samples": 1381,
-        "mae": 20.114,
-        "rmse": 28.678
-      }
-    ],
-    "cv_mae": 19.637,
-    "train_mae": 19.185,
-    "benchmark": {
-      "samples": 8869,
-      "model_mae": 19.493,
-      "baselines": {
-        "last_3": 21.979,
-        "last_5": 21.054,
-        "season_average": 21.536,
-        "workload": 21.927
-      },
-      "best_baseline": "last_5",
-      "best_baseline_mae": 21.054,
-      "model_improvement_yards": 1.561,
-      "model_improvement_pct": 7.41,
-      "beats_best_baseline": true,
-      "error_breakdown": {
-        "by_position": {
-          "FB": {
-            "samples": 40,
-            "mae": 9.328
-          },
-          "RB": {
-            "samples": 1947,
-            "mae": 13.077
-          },
-          "TE": {
-            "samples": 2220,
-            "mae": 17.564
-          },
-          "WR": {
-            "samples": 4662,
-            "mae": 23.178
-          }
-        },
-        "by_workload": {
-          "low": {
-            "samples": 4955,
-            "mae": 15.077,
-            "avg_workload": 2.61
-          },
-          "medium": {
-            "samples": 3145,
-            "mae": 24.194,
-            "avg_workload": 5.8
-          },
-          "high": {
-            "samples": 759,
-            "mae": 28.831,
-            "avg_workload": 9.85
-          }
-        }
-      }
-    },
-    "hyperparameter_tuning": {
-      "available": true,
-      "selection_seasons": [
-        2023,
-        2024,
-        2025
-      ],
-      "final_holdout": {
-        "season": 2026,
-        "samples": 1381,
-        "mae": 20.094
-      },
-      "default_holdout_mae": 20.114,
-      "selected_candidate": 4,
-      "selected_params": {
-        "learning_rate": 0.06,
-        "max_iter": 300,
-        "max_leaf_nodes": 16,
-        "min_samples_leaf": 30,
-        "l2_regularization": 3.0
-      },
-      "proposed_params": {
-        "learning_rate": 0.06,
-        "max_iter": 300,
-        "max_leaf_nodes": 16,
-        "min_samples_leaf": 30,
-        "l2_regularization": 3.0
-      },
-      "default_selection_mae": 19.54,
-      "best_selection_mae": 19.498,
-      "selection_gain_yards": 0.042,
-      "holdout_gain_yards": 0.02,
-      "deployed_tuned_params": true,
-      "decision": "tuned parameters deployed",
-      "candidates": [
-        {
-          "candidate": 0,
-          "params": {
-            "learning_rate": 0.05,
-            "max_iter": 350,
-            "max_leaf_nodes": 24,
-            "min_samples_leaf": 20,
-            "l2_regularization": 2.0
-          },
-          "selection_mae": 19.54,
-          "folds": [
-            {
-              "season": 2023,
-              "samples": 3802,
-              "mae": 19.822
-            },
-            {
-              "season": 2024,
-              "samples": 3761,
-              "mae": 19.661
-            },
-            {
-              "season": 2025,
-              "samples": 3727,
-              "mae": 19.137
-            }
-          ]
-        },
-        {
-          "candidate": 1,
-          "params": {
-            "learning_rate": 0.03,
-            "max_iter": 500,
-            "max_leaf_nodes": 20,
-            "min_samples_leaf": 20,
-            "l2_regularization": 2.0
-          },
-          "selection_mae": 19.511,
-          "folds": [
-            {
-              "season": 2023,
-              "samples": 3802,
-              "mae": 19.757
-            },
-            {
-              "season": 2024,
-              "samples": 3761,
-              "mae": 19.646
-            },
-            {
-              "season": 2025,
-              "samples": 3727,
-              "mae": 19.13
-            }
-          ]
-        },
-        {
-          "candidate": 2,
-          "params": {
-            "learning_rate": 0.04,
-            "max_iter": 450,
-            "max_leaf_nodes": 16,
-            "min_samples_leaf": 20,
-            "l2_regularization": 3.0
-          },
-          "selection_mae": 19.506,
-          "folds": [
-            {
-              "season": 2023,
-              "samples": 3802,
-              "mae": 19.772
-            },
-            {
-              "season": 2024,
-              "samples": 3761,
-              "mae": 19.611
-            },
-            {
-              "season": 2025,
-              "samples": 3727,
               "mae": 19.135
             }
           ]
@@ -548,22 +206,22 @@
             "min_samples_leaf": 30,
             "l2_regularization": 4.0
           },
-          "selection_mae": 19.516,
+          "selection_mae": 18.883,
           "folds": [
             {
               "season": 2023,
-              "samples": 3802,
-              "mae": 19.733
+              "samples": 1829,
+              "mae": 17.974
             },
             {
               "season": 2024,
-              "samples": 3761,
-              "mae": 19.66
+              "samples": 1836,
+              "mae": 19.502
             },
             {
               "season": 2025,
-              "samples": 3727,
-              "mae": 19.154
+              "samples": 1761,
+              "mae": 19.172
             }
           ]
         },
@@ -576,22 +234,22 @@
             "min_samples_leaf": 30,
             "l2_regularization": 3.0
           },
-          "selection_mae": 19.498,
+          "selection_mae": 18.867,
           "folds": [
             {
               "season": 2023,
-              "samples": 3802,
-              "mae": 19.733
+              "samples": 1829,
+              "mae": 17.981
             },
             {
               "season": 2024,
-              "samples": 3761,
-              "mae": 19.625
+              "samples": 1836,
+              "mae": 19.421
             },
             {
               "season": 2025,
-              "samples": 3727,
-              "mae": 19.137
+              "samples": 1761,
+              "mae": 19.199
             }
           ]
         },
@@ -604,22 +262,22 @@
             "min_samples_leaf": 30,
             "l2_regularization": 5.0
           },
-          "selection_mae": 19.529,
+          "selection_mae": 18.912,
           "folds": [
             {
               "season": 2023,
-              "samples": 3802,
-              "mae": 19.787
+              "samples": 1829,
+              "mae": 18.054
             },
             {
               "season": 2024,
-              "samples": 3761,
-              "mae": 19.653
+              "samples": 1836,
+              "mae": 19.477
             },
             {
               "season": 2025,
-              "samples": 3727,
-              "mae": 19.147
+              "samples": 1761,
+              "mae": 19.205
             }
           ]
         },
@@ -632,22 +290,22 @@
             "min_samples_leaf": 25,
             "l2_regularization": 4.0
           },
-          "selection_mae": 19.503,
+          "selection_mae": 18.84,
           "folds": [
             {
               "season": 2023,
-              "samples": 3802,
-              "mae": 19.759
+              "samples": 1829,
+              "mae": 17.878
             },
             {
               "season": 2024,
-              "samples": 3761,
-              "mae": 19.628
+              "samples": 1836,
+              "mae": 19.478
             },
             {
               "season": 2025,
-              "samples": 3727,
-              "mae": 19.123
+              "samples": 1761,
+              "mae": 19.165
             }
           ]
         },
@@ -660,34 +318,376 @@
             "min_samples_leaf": 40,
             "l2_regularization": 6.0
           },
-          "selection_mae": 19.523,
+          "selection_mae": 18.91,
           "folds": [
             {
               "season": 2023,
-              "samples": 3802,
-              "mae": 19.779
+              "samples": 1829,
+              "mae": 18.042
             },
             {
               "season": 2024,
-              "samples": 3761,
-              "mae": 19.637
+              "samples": 1836,
+              "mae": 19.509
             },
             {
               "season": 2025,
-              "samples": 3727,
-              "mae": 19.152
+              "samples": 1761,
+              "mae": 19.18
             }
           ]
         }
       ]
     },
-    "overfit_ratio": 1.02,
+    "overfit_ratio": 1.07,
+    "overfit_flag": false
+  },
+  "receiving": {
+    "model": "hist_gradient_boosting",
+    "role_filtered": true,
+    "training_samples": 28536,
+    "walk_forward": [
+      {
+        "season": 2024,
+        "samples": 3761,
+        "mae": 19.602,
+        "rmse": 27.736
+      },
+      {
+        "season": 2025,
+        "samples": 3727,
+        "mae": 19.109,
+        "rmse": 27.09
+      },
+      {
+        "season": 2026,
+        "samples": 2742,
+        "mae": 19.861,
+        "rmse": 28.607
+      }
+    ],
+    "cv_mae": 19.524,
+    "train_mae": 19.033,
+    "benchmark": {
+      "samples": 10230,
+      "model_mae": 19.492,
+      "baselines": {
+        "last_3": 22.024,
+        "last_5": 21.083,
+        "season_average": 21.368,
+        "workload": 21.948
+      },
+      "best_baseline": "last_5",
+      "best_baseline_mae": 21.083,
+      "model_improvement_yards": 1.591,
+      "model_improvement_pct": 7.55,
+      "beats_best_baseline": true,
+      "error_breakdown": {
+        "by_position": {
+          "FB": {
+            "samples": 43,
+            "mae": 9.307
+          },
+          "RB": {
+            "samples": 2252,
+            "mae": 13.162
+          },
+          "TE": {
+            "samples": 2559,
+            "mae": 17.34
+          },
+          "WR": {
+            "samples": 5376,
+            "mae": 23.249
+          }
+        },
+        "by_workload": {
+          "low": {
+            "samples": 5743,
+            "mae": 15.107,
+            "avg_workload": 2.61
+          },
+          "medium": {
+            "samples": 3622,
+            "mae": 23.979,
+            "avg_workload": 5.8
+          },
+          "high": {
+            "samples": 854,
+            "mae": 29.938,
+            "avg_workload": 9.88
+          }
+        }
+      }
+    },
+    "hyperparameter_tuning": {
+      "available": true,
+      "selection_seasons": [
+        2023,
+        2024,
+        2025
+      ],
+      "final_holdout": {
+        "season": 2026,
+        "samples": 2742,
+        "mae": 19.861
+      },
+      "default_holdout_mae": 19.861,
+      "selected_candidate": 0,
+      "selected_params": {
+        "learning_rate": 0.05,
+        "max_iter": 350,
+        "max_leaf_nodes": 24,
+        "min_samples_leaf": 20,
+        "l2_regularization": 2.0
+      },
+      "proposed_params": {
+        "learning_rate": 0.05,
+        "max_iter": 350,
+        "max_leaf_nodes": 24,
+        "min_samples_leaf": 20,
+        "l2_regularization": 2.0
+      },
+      "default_selection_mae": 19.483,
+      "best_selection_mae": 19.483,
+      "selection_gain_yards": 0.0,
+      "holdout_gain_yards": 0.0,
+      "deployed_tuned_params": false,
+      "decision": "default parameters retained",
+      "candidates": [
+        {
+          "candidate": 0,
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 350,
+            "max_leaf_nodes": 24,
+            "min_samples_leaf": 20,
+            "l2_regularization": 2.0
+          },
+          "selection_mae": 19.483,
+          "folds": [
+            {
+              "season": 2023,
+              "samples": 3802,
+              "mae": 19.738
+            },
+            {
+              "season": 2024,
+              "samples": 3761,
+              "mae": 19.602
+            },
+            {
+              "season": 2025,
+              "samples": 3727,
+              "mae": 19.109
+            }
+          ]
+        },
+        {
+          "candidate": 1,
+          "params": {
+            "learning_rate": 0.03,
+            "max_iter": 500,
+            "max_leaf_nodes": 20,
+            "min_samples_leaf": 20,
+            "l2_regularization": 2.0
+          },
+          "selection_mae": 19.525,
+          "folds": [
+            {
+              "season": 2023,
+              "samples": 3802,
+              "mae": 19.764
+            },
+            {
+              "season": 2024,
+              "samples": 3761,
+              "mae": 19.653
+            },
+            {
+              "season": 2025,
+              "samples": 3727,
+              "mae": 19.156
+            }
+          ]
+        },
+        {
+          "candidate": 2,
+          "params": {
+            "learning_rate": 0.04,
+            "max_iter": 450,
+            "max_leaf_nodes": 16,
+            "min_samples_leaf": 20,
+            "l2_regularization": 3.0
+          },
+          "selection_mae": 19.511,
+          "folds": [
+            {
+              "season": 2023,
+              "samples": 3802,
+              "mae": 19.782
+            },
+            {
+              "season": 2024,
+              "samples": 3761,
+              "mae": 19.653
+            },
+            {
+              "season": 2025,
+              "samples": 3727,
+              "mae": 19.099
+            }
+          ]
+        },
+        {
+          "candidate": 3,
+          "params": {
+            "learning_rate": 0.04,
+            "max_iter": 450,
+            "max_leaf_nodes": 24,
+            "min_samples_leaf": 30,
+            "l2_regularization": 4.0
+          },
+          "selection_mae": 19.542,
+          "folds": [
+            {
+              "season": 2023,
+              "samples": 3802,
+              "mae": 19.797
+            },
+            {
+              "season": 2024,
+              "samples": 3761,
+              "mae": 19.663
+            },
+            {
+              "season": 2025,
+              "samples": 3727,
+              "mae": 19.168
+            }
+          ]
+        },
+        {
+          "candidate": 4,
+          "params": {
+            "learning_rate": 0.06,
+            "max_iter": 300,
+            "max_leaf_nodes": 16,
+            "min_samples_leaf": 30,
+            "l2_regularization": 3.0
+          },
+          "selection_mae": 19.514,
+          "folds": [
+            {
+              "season": 2023,
+              "samples": 3802,
+              "mae": 19.747
+            },
+            {
+              "season": 2024,
+              "samples": 3761,
+              "mae": 19.647
+            },
+            {
+              "season": 2025,
+              "samples": 3727,
+              "mae": 19.147
+            }
+          ]
+        },
+        {
+          "candidate": 5,
+          "params": {
+            "learning_rate": 0.03,
+            "max_iter": 550,
+            "max_leaf_nodes": 32,
+            "min_samples_leaf": 30,
+            "l2_regularization": 5.0
+          },
+          "selection_mae": 19.518,
+          "folds": [
+            {
+              "season": 2023,
+              "samples": 3802,
+              "mae": 19.772
+            },
+            {
+              "season": 2024,
+              "samples": 3761,
+              "mae": 19.675
+            },
+            {
+              "season": 2025,
+              "samples": 3727,
+              "mae": 19.105
+            }
+          ]
+        },
+        {
+          "candidate": 6,
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 400,
+            "max_leaf_nodes": 12,
+            "min_samples_leaf": 25,
+            "l2_regularization": 4.0
+          },
+          "selection_mae": 19.483,
+          "folds": [
+            {
+              "season": 2023,
+              "samples": 3802,
+              "mae": 19.74
+            },
+            {
+              "season": 2024,
+              "samples": 3761,
+              "mae": 19.597
+            },
+            {
+              "season": 2025,
+              "samples": 3727,
+              "mae": 19.114
+            }
+          ]
+        },
+        {
+          "candidate": 7,
+          "params": {
+            "learning_rate": 0.035,
+            "max_iter": 500,
+            "max_leaf_nodes": 24,
+            "min_samples_leaf": 40,
+            "l2_regularization": 6.0
+          },
+          "selection_mae": 19.513,
+          "folds": [
+            {
+              "season": 2023,
+              "samples": 3802,
+              "mae": 19.75
+            },
+            {
+              "season": 2024,
+              "samples": 3761,
+              "mae": 19.63
+            },
+            {
+              "season": 2025,
+              "samples": 3727,
+              "mae": 19.157
+            }
+          ]
+        }
+      ]
+    },
+    "overfit_ratio": 1.03,
     "overfit_flag": false
   },
   "touchdown": {
     "model": "hist_gradient_boosting",
     "role_filtered": true,
-    "training_samples": 27041,
+    "training_samples": 28389,
     "walk_forward": [
       {
         "season": 2024,
@@ -697,40 +697,40 @@
       {
         "season": 2025,
         "samples": 3728,
-        "brier": 0.1791
+        "brier": 0.1789
       },
       {
         "season": 2026,
-        "samples": 1398,
-        "brier": 0.1771
+        "samples": 2746,
+        "brier": 0.1743
       }
     ],
-    "raw_cv_brier": 0.179,
-    "cv_brier": 0.1734,
+    "raw_cv_brier": 0.178,
+    "cv_brier": 0.1746,
     "calibration": {
       "method": "time-aware linear probability scaling",
       "available": true,
       "leakage_safe": true,
-      "samples": 8924,
-      "evaluation_samples": 1785,
-      "base_rate": 0.2586,
-      "proposed_slope": 1.075,
-      "deployed_slope": 1.0,
-      "applied": false,
-      "raw_brier": 0.1734,
-      "calibrated_brier": 0.1735,
-      "improvement": -0.0001,
-      "improvement_pct": -0.04,
-      "improves_brier": false,
-      "decision": "rejected; raw probabilities retained"
+      "samples": 10272,
+      "evaluation_samples": 2055,
+      "base_rate": 0.258,
+      "proposed_slope": 1.05,
+      "deployed_slope": 1.05,
+      "applied": true,
+      "raw_brier": 0.1747,
+      "calibrated_brier": 0.1746,
+      "improvement": 0.0001,
+      "improvement_pct": 0.06,
+      "improves_brier": true,
+      "decision": "applied"
     },
     "benchmark": {
-      "samples": 8924,
-      "model_brier": 0.1789,
+      "samples": 10272,
+      "model_brier": 0.1779,
       "baselines": {
-        "league_rate": 0.1918,
-        "last_8_rate": 0.197,
-        "blend": 0.1837
+        "league_rate": 0.1915,
+        "last_8_rate": 0.1964,
+        "blend": 0.1832
       },
       "baseline_labels": {
         "league_rate": "League TD rate",
@@ -738,9 +738,9 @@
         "blend": "Last-8 rate blended with league rate"
       },
       "best_baseline": "blend",
-      "best_baseline_brier": 0.1837,
-      "model_improvement": 0.0048,
-      "model_improvement_pct": 2.59,
+      "best_baseline_brier": 0.1832,
+      "model_improvement": 0.0053,
+      "model_improvement_pct": 2.9,
       "beats_best_baseline": true,
       "note": "Raw model probabilities before calibration; lower Brier is better."
     }

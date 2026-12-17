@@ -84,7 +84,13 @@ async function loadPlayer(){
     <section class="detail-panel trends-panel"><div class="panel-head"><div><p class="eyebrow">2026 GAME TRENDS</p><h2>Completed games this season</h2></div><span>Earlier seasons excluded</span></div>
       ${games.length?`<div class="trend-columns"><div><h3>Rushing yards</h3>${bars(games,"rushing_yards")}</div><div><h3>Receiving yards</h3>${bars(games,"receiving_yards")}</div>${snapGames.length?`<div><h3>Snap share %</h3>${bars(snapGames,"snap_pct")}</div>`:""}</div><div class="season-averages"><span>2026 rush avg <b>${Number(context.season_rushing_avg||0).toFixed(1)}</b></span><span>2026 rec avg <b>${Number(context.season_receiving_avg||0).toFixed(1)}</b></span><span>Carries/game <b>${Number(context.season_carries_avg||0).toFixed(1)}</b></span><span>Targets/game <b>${Number(context.season_targets_avg||0).toFixed(1)}</b></span></div>`:`<div class="results-empty"><strong>No completed 2026 games yet.</strong><p>Trend charts will appear once current-season results are available.</p></div>`}
     </section>
+    <section id="lines" class="detail-panel"></section>
     <details class="explain-panel"><summary>How should I read these numbers?</summary><p>Ranges show where 80% of comparable leakage-safe historical errors landed. Reliability rewards tighter historical ranges and steadier workload. Edge Score is a ranking tool—not a probability or guarantee. Defense ranks are position-specific, with No. 1 representing the toughest matchup.</p></details>
   `;
+  const lines=document.getElementById("lines");
+  if(lines&&window.LineCheck){
+    window.LineCheck.mount(lines,player);
+    if(location.hash==="#lines") lines.scrollIntoView();
+  }
 }
 loadPlayer().catch(error=>{detail.innerHTML=`<section class="player-empty"><h1>Could not load this player</h1><p>${error.message}</p><a class="primary-btn" href="index.html">Return home</a></section>`;});
